@@ -33,8 +33,9 @@ today's row in the hours tables.
 
 The pitch is on GitHub Pages: https://loveckristen.github.io/cafe-actimuse/ . Every page has
 `<meta name="robots" content="noindex, nofollow">` and `robots.txt` blocks crawlers, so
-this copy doesn't show up in search next to the café's real site. Remove both if the
-owners adopt it as their real site.
+this copy doesn't show up in search next to the café's real site. A yellow
+`.concept-note` bar at the top of every page says it's a design concept and links to
+cafeactimuse.com. Remove all three if the owners adopt it as their real site.
 
 ## Preview and check
 
