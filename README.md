@@ -46,8 +46,11 @@ Every "Réserver / Book" button links there, with `?type=` choosing the option:
 `member-child`, `member-adult`, `member-family`, `other`. Seating shows only for tea (the
 date must be a second Sunday); kids' ages show only for birthdays.
 
-**Until Google Forms is connected**, submitting opens the visitor's email app with every
-answer filled in, addressed to contact@cafeactimuse.com.
+**Currently connected to a test Google Form** ("Café Actimuse — Réservations", in the
+site builder's Google account, with a linked response Sheet). Before launch, point it at
+the café's own form using the steps below. If `formAction` is left empty, submitting
+opens the visitor's email app with every answer filled in, addressed to
+contact@cafeactimuse.com.
 
 **To connect Google Forms** (requests then land as rows in a Google Sheet):
 
