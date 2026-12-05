@@ -63,6 +63,12 @@ spreadsheets and prints a block to paste into `BOOKING_CONFIG.forms` in
 `assets/js/booking.js`. Then send one test booking of each kind and check each sheet.
 Turn on email alerts per form: Responses tab → ⋮ → "Get email notifications".
 
+For the pitch, the script also makes each response spreadsheet **view-only to anyone
+with the link** (`SHARE_SHEETS_BY_LINK`) and prints those links, so the owner can watch
+test bookings arrive. **Turn that sharing off before real customers book** (in each
+sheet: Share → General access → Restricted): the sheets will hold customers' names,
+emails and phone numbers.
+
 Google doesn't let the site read its reply, so the thank-you message shows whenever the
 request leaves the browser; always do step 5 after changing the IDs.
 

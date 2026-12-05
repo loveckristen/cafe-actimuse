@@ -20,6 +20,11 @@ var REUSE = {
   // birthday: "1Ye9pu1FpU88SC3E23-qqpC2heOd2vlXEXKZ9-OLVhb0",
 };
 
+// Make each response spreadsheet viewable by anyone with its link (for showing the
+// café owner a demo). Turn OFF before real customers use the forms: the sheets then
+// hold their names, emails and phone numbers.
+var SHARE_SHEETS_BY_LINK = true;
+
 // Forms in REUSE listed here keep their questions (and so their entry IDs and
 // existing responses); they're only renamed.
 var KEEP_QUESTIONS = { birthday: true };
@@ -44,6 +49,7 @@ var FIELD = {
 
 function setup() {
   var config = {};
+  var sheets = {};
   Object.keys(FORMS).forEach(function (key) {
     var spec = FORMS[key];
     var reused = !!REUSE[key];
@@ -66,6 +72,12 @@ function setup() {
       form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
     }
 
+    var sheetId = form.getDestinationId();
+    if (SHARE_SHEETS_BY_LINK) {
+      DriveApp.getFileById(sheetId).setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+    }
+    sheets[key] = "https://docs.google.com/spreadsheets/d/" + sheetId + "/edit";
+
     form.setAcceptingResponses(true);
     if (typeof form.setPublished === "function") {
       try { form.setPublished(true); } catch (e) { /* older forms are always published */ }
@@ -77,6 +89,8 @@ function setup() {
   });
 
   Logger.log("=====\n" + JSON.stringify(config, null, 2) + "\n=====");
+  Logger.log("Response sheets" + (SHARE_SHEETS_BY_LINK ? " (view-only link sharing ON)" : "") + ":\n" +
+             JSON.stringify(sheets, null, 2));
 }
 
 // Entry IDs (entry.NNN) for each text question, read from a pre-filled link.
