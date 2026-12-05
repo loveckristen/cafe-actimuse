@@ -6,18 +6,20 @@
 // the visitor's email app with every answer filled in, addressed to the café.
 var BOOKING_CONFIG = {
   email: "contact@cafeactimuse.com",
-  formAction: "", // e.g. "https://docs.google.com/forms/d/e/XXXXXXXX/formResponse"
+  // Test form in the site builder's Google account ("Café Actimuse — Réservations").
+  // Swap in the café's own form before launch (README, "Booking form").
+  formAction: "https://docs.google.com/forms/d/e/1FAIpQLSfWt6fg-y-8tMoRDfG8gCnfpCd-Si7QBVFwfpKgl3JfWaWePA/formResponse",
   entries: {
-    type: "",     // e.g. "entry.123456789"
-    date: "",
-    seating: "",
-    people: "",
-    ages: "",
-    name: "",
-    phone: "",
-    email: "",
-    message: "",
-    lang: ""
+    type: "entry.751737959",
+    date: "entry.708689348",
+    seating: "entry.1094607764",
+    people: "entry.595175792",
+    ages: "entry.574627619",
+    name: "entry.1456119386",
+    phone: "entry.1144418686",
+    email: "entry.495201083",
+    message: "entry.1794254924",
+    lang: "entry.10301056"
   }
 };
 
