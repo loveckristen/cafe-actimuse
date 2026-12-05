@@ -52,20 +52,16 @@ the café's own form using the steps below. If `formAction` is left empty, submi
 opens the visitor's email app with every answer filled in, addressed to
 contact@cafeactimuse.com.
 
-**To connect Google Forms** (requests then land as rows in a Google Sheet):
+**Separate forms per kind of booking.** Workshops, afternoon tea and memberships each go
+to their own Google Form (with its own response spreadsheet); birthdays and other
+questions go to a fourth. A kind with no form set falls back to the birthday form.
 
-1. In the café's Google account, create a form with these questions, **all "Short answer"**
-   except Message ("Paragraph"): Booking, Preferred date, Seating, Number of people,
-   Kids' ages, Name, Phone, Email, Message, Language. Don't make any of them required in
-   Google (the site already checks).
-2. Responses tab → Link to Sheets, and turn on email notifications for new responses.
-3. ⋮ menu → "Get pre-filled link", type a placeholder in every question, click
-   "Get link" and copy it. It looks like
-   `https://docs.google.com/forms/d/e/FORM_ID/viewform?entry.111=…&entry.222=…`.
-4. In `assets/js/booking.js`, set `formAction` to
-   `https://docs.google.com/forms/d/e/FORM_ID/formResponse` and put each `entry.NNN`
-   next to its question in `entries`.
-5. Submit a test booking on the site and check that the row appears in the Sheet.
+**To set up the forms** in the café's Google account: run `tools/google-forms-setup.gs`
+(instructions at the top of the file — paste it into a new project at
+script.google.com, run `setup`, allow access). It creates the four forms and their
+spreadsheets and prints a block to paste into `BOOKING_CONFIG.forms` in
+`assets/js/booking.js`. Then send one test booking of each kind and check each sheet.
+Turn on email alerts per form: Responses tab → ⋮ → "Get email notifications".
 
 Google doesn't let the site read its reply, so the thank-you message shows whenever the
 request leaves the browser; always do step 5 after changing the IDs.

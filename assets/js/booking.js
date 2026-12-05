@@ -1,27 +1,42 @@
 // Booking form: preselects the booking type from ?type=, shows the fields that apply,
 // and sends the request.
 //
-// TO CONNECT GOOGLE FORMS (see README, "Booking form"): paste the form's formResponse
-// URL and each question's entry ID below. While formAction is empty, submitting opens
-// the visitor's email app with every answer filled in, addressed to the café.
+// Each kind of booking goes to its own Google Form (and so its own spreadsheet):
+//   workshop -> forms.workshop, tea -> forms.tea, member-* -> forms.member,
+//   birthday-* and other -> forms.birthday.
+// A kind with no form listed falls back to forms.birthday. If no form is set at all,
+// submitting opens the visitor's email app with every answer filled in.
+// To set these up, run tools/google-forms-setup.gs (see README, "Booking form") and
+// paste the block it prints into `forms` below.
 var BOOKING_CONFIG = {
   email: "contact@cafeactimuse.com",
-  // Test form in the site builder's Google account ("Café Actimuse — Réservations").
-  // Swap in the café's own form before launch (README, "Booking form").
-  formAction: "https://docs.google.com/forms/d/e/1FAIpQLSfWt6fg-y-8tMoRDfG8gCnfpCd-Si7QBVFwfpKgl3JfWaWePA/formResponse",
-  entries: {
-    type: "entry.751737959",
-    date: "entry.708689348",
-    seating: "entry.1094607764",
-    people: "entry.595175792",
-    ages: "entry.574627619",
-    name: "entry.1456119386",
-    phone: "entry.1144418686",
-    email: "entry.495201083",
-    message: "entry.1794254924",
-    lang: "entry.10301056"
+  // Test forms in the site builder's Google account. Swap in the café's own before launch.
+  forms: {
+    birthday: {
+      formAction: "https://docs.google.com/forms/d/e/1FAIpQLSfWt6fg-y-8tMoRDfG8gCnfpCd-Si7QBVFwfpKgl3JfWaWePA/formResponse",
+      entries: {
+        type: "entry.751737959",
+        date: "entry.708689348",
+        seating: "entry.1094607764",
+        people: "entry.595175792",
+        ages: "entry.574627619",
+        name: "entry.1456119386",
+        phone: "entry.1144418686",
+        email: "entry.495201083",
+        message: "entry.1794254924",
+        lang: "entry.10301056"
+      }
+    }
   }
 };
+
+// Which form a booking type goes to.
+function bookingFormFor(type) {
+  var f = BOOKING_CONFIG.forms || {};
+  var key = type === "workshop" ? "workshop" : type === "tea" ? "tea"
+          : type.indexOf("member-") === 0 ? "member" : "birthday";
+  return (f[key] && f[key].formAction) ? f[key] : (f.birthday && f.birthday.formAction ? f.birthday : null);
+}
 
 (function () {
   var form = document.getElementById("booking-form");
@@ -116,18 +131,19 @@ var BOOKING_CONFIG = {
     var typeText = type.options[type.selectedIndex].text;
     status.textContent = "";
 
-    if (BOOKING_CONFIG.formAction) {
+    var target = bookingFormFor(type.value);
+    if (target) {
       var body = new URLSearchParams();
       list.forEach(function (kv) {
-        var id = BOOKING_CONFIG.entries[kv[0]];
+        var id = target.entries[kv[0]];
         if (id) body.append(id, kv[1]);
       });
-      if (BOOKING_CONFIG.entries.lang) body.append(BOOKING_CONFIG.entries.lang, fr ? "FR" : "EN");
+      if (target.entries.lang) body.append(target.entries.lang, fr ? "FR" : "EN");
       submit.disabled = true;
       submit.textContent = T.sending;
       // Google Forms doesn't allow reading the response (no-cors), so a network
       // failure is the only error we can detect.
-      fetch(BOOKING_CONFIG.formAction, { method: "POST", mode: "no-cors", body: body })
+      fetch(target.formAction, { method: "POST", mode: "no-cors", body: body })
         .then(function () {
           form.hidden = true;
           thanks.hidden = false;
