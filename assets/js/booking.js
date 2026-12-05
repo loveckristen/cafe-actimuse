@@ -10,21 +10,59 @@
 // paste the block it prints into `forms` below.
 var BOOKING_CONFIG = {
   email: "contact@cafeactimuse.com",
-  // Test forms in the site builder's Google account. Swap in the café's own before launch.
+  // Demo forms in the web studio's Google account, created by
+  // tools/google-forms-setup.gs. Swap in the café's own forms before launch.
   forms: {
-    birthday: {
-      formAction: "https://docs.google.com/forms/d/e/1FAIpQLSfWt6fg-y-8tMoRDfG8gCnfpCd-Si7QBVFwfpKgl3JfWaWePA/formResponse",
-      entries: {
-        type: "entry.751737959",
-        date: "entry.708689348",
-        seating: "entry.1094607764",
-        people: "entry.595175792",
-        ages: "entry.574627619",
-        name: "entry.1456119386",
-        phone: "entry.1144418686",
-        email: "entry.495201083",
-        message: "entry.1794254924",
-        lang: "entry.10301056"
+    "workshop": {
+      "formAction": "https://docs.google.com/forms/d/e/1FAIpQLScd_QmUh3j219OhvTuqoXQShS4FVf7YvISZK0weXl5G9UudFg/formResponse",
+      "entries": {
+        "type": "entry.1314319814",
+        "date": "entry.127511429",
+        "people": "entry.1898522223",
+        "name": "entry.260918398",
+        "phone": "entry.412501263",
+        "email": "entry.2086813395",
+        "lang": "entry.571300587",
+        "message": "entry.2039367898"
+      }
+    },
+    "tea": {
+      "formAction": "https://docs.google.com/forms/d/e/1FAIpQLSd1Xdn1447zYcmMli-o1cCcdSlsqshl9sXzRngyhW5FGGIKFg/formResponse",
+      "entries": {
+        "type": "entry.923505914",
+        "date": "entry.408404473",
+        "seating": "entry.1914047895",
+        "people": "entry.1002860584",
+        "name": "entry.532092951",
+        "phone": "entry.1041312806",
+        "email": "entry.1193323067",
+        "lang": "entry.132713107",
+        "message": "entry.1834098359"
+      }
+    },
+    "member": {
+      "formAction": "https://docs.google.com/forms/d/e/1FAIpQLSd1efnhGItKT_0wlFtfPtTZZI99TUffaZoUnvJn9cAFyoH9bw/formResponse",
+      "entries": {
+        "type": "entry.646264008",
+        "name": "entry.896595578",
+        "phone": "entry.616562646",
+        "email": "entry.64278898",
+        "lang": "entry.715357978",
+        "message": "entry.1813266939"
+      }
+    },
+    "birthday": {
+      "formAction": "https://docs.google.com/forms/d/e/1FAIpQLScKItuw3MGNUfDvAUK7SYJON3XZcPH_exM5aRZe5pRvNjdOVA/formResponse",
+      "entries": {
+        "type": "entry.2079235434",
+        "date": "entry.713444601",
+        "people": "entry.548288636",
+        "ages": "entry.1562550387",
+        "name": "entry.1286530467",
+        "phone": "entry.343207057",
+        "email": "entry.1266552042",
+        "lang": "entry.509415460",
+        "message": "entry.425200489"
       }
     }
   }
