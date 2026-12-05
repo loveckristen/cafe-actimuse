@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Café Actimuse — three looks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Nunito:wght@400;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#ececec;font-family:Inter,system-ui,sans-serif;color:#222}
+  header.q{padding:28px 32px 8px}
+  header.q h1{margin:0 0 6px;font-size:22px}
+  header.q p{margin:0;color:#555;font-size:15px}
+  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:22px 32px 40px}
+  .opt{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  .opt > .tag{padding:12px 16px;font-weight:600;font-size:14px;border-bottom:1px solid #eee}
+  .opt > .tag span{color:#777;font-weight:400}
+  .frame{height:760px;overflow:hidden;position:relative}
+  img{display:block;max-width:100%}
+
+  /* A — Playful studio */
+  .a{background:#fff8ef;font-family:Nunito,sans-serif;color:#23393a}
+  .a nav{display:flex;align-items:center;gap:12px;padding:12px 18px;font-weight:700;font-size:12px}
+  .a nav img{width:40px}
+  .a nav .sp{flex:1}
+  .a nav .lang{border:2px solid #1a9fa1;color:#1a9fa1;border-radius:20px;padding:2px 8px}
+  .a .hero{padding:14px 18px 0;position:relative}
+  .a h2{font-family:"Caveat Brush",cursive;font-size:44px;line-height:1;color:#1a9fa1;margin:6px 0 8px}
+  .a h2 em{font-style:normal;color:#f26b4f}
+  .a .lead{font-size:14px;line-height:1.5;margin:0 0 12px}
+  .a .btn{display:inline-block;background:#f26b4f;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px}
+  .a .btn.o{background:none;color:#1a9fa1;border:2px solid #1a9fa1;margin-left:6px}
+  .a .photo{margin:16px 18px 0;border-radius:24px 24px 24px 4px;overflow:hidden;transform:rotate(-1.2deg);box-shadow:6px 6px 0 #ffd166}
+  .a .photo img{height:170px;width:100%;object-fit:cover}
+  .a .goals{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:22px 18px}
+  .a .g{border-radius:16px;padding:12px;font-weight:800;font-size:13px}
+  .a .g small{display:block;font-weight:400;font-size:11px;margin-top:3px}
+  .a .g1{background:#d7f1f1}.a .g2{background:#ffe1d9}.a .g3{background:#fff1c2}.a .g4{background:#e6e0ff}
+  .a .open{margin:0 18px;background:#1a9fa1;color:#fff;border-radius:14px;padding:10px 14px;font-size:12px;font-weight:700}
+
+  /* B — Botanical tea room */
+  .b{background:#f4f1e8;font-family:Lato,sans-serif;color:#2f3a2f}
+  .b nav{display:flex;align-items:center;gap:14px;padding:14px 20px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid #d9d3c2}
+  .b nav img{width:34px;filter:grayscale(1) sepia(.5) hue-rotate(60deg) saturate(1.4) brightness(.7)}
+  .b nav .sp{flex:1}
+  .b .hero{position:relative}
+  .b .hero img{height:300px;width:100%;object-fit:cover}
+  .b .card{position:absolute;left:20px;right:20px;bottom:-60px;background:#f4f1e8;padding:18px 18px 14px;text-align:center;border:1px solid #cfc7b0}
+  .b .card .k{font-family:"Cormorant Garamond",serif;font-style:italic;color:#6b7f5e;font-size:17px}
+  .b h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:34px;line-height:1.05;margin:4px 0 8px}
+  .b .lead{font-size:13px;line-height:1.6;color:#555;margin:0 0 10px}
+  .b .btn{display:inline-block;background:#4f6b45;color:#fff;padding:8px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .b .goals{margin-top:84px;padding:0 20px}
+  .b .gl{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dotted #b9b19b;padding:10px 0;font-family:"Cormorant Garamond",serif;font-size:20px}
+  .b .gl small{font-family:Lato,sans-serif;font-size:11px;color:#6b7f5e;letter-spacing:.1em;text-transform:uppercase}
+  .b .hours{margin:18px 20px;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b7f5e}
+
+  /* C — Lab notebook */
+  .c{background:#fbfcfd;background-image:linear-gradient(#e3eef3 1px,transparent 1px),linear-gradient(90deg,#e3eef3 1px,transparent 1px);background-size:18px 18px;font-family:Inter,sans-serif;color:#1d2b3a}
+  .c nav{display:flex;align-items:center;gap:12px;padding:12px 18px;font-family:"Space Mono",monospace;font-size:11px;background:#fbfcfd;border-bottom:2px solid #1d2b3a}
+  .c nav img{width:34px}
+  .c nav .sp{flex:1}
+  .c .hero{padding:18px}
+  .c .lbl{font-family:"Space Mono",monospace;font-size:11px;color:#1a9fa1}
+  .c h2{font-size:32px;line-height:1.05;margin:6px 0 10px;font-weight:600;letter-spacing:-.02em}
+  .c h2 .hl{background:linear-gradient(transparent 55%,#ffd166 55%)}
+  .c .lead{font-size:13px;line-height:1.55;margin:0 0 12px}
+  .c .btn{display:inline-block;background:#1d2b3a;color:#fff;padding:8px 14px;font-family:"Space Mono",monospace;font-size:12px}
+  .c .photo{margin:6px 18px;border:2px solid #1d2b3a;background:#fff;padding:6px;position:relative}
+  .c .photo img{height:180px;width:100%;object-fit:cover}
+  .c .photo .note{position:absolute;right:-6px;top:-14px;background:#fff;border:2px solid #f26b4f;color:#f26b4f;font-family:"Caveat Brush",cursive;font-size:18px;padding:0 8px;transform:rotate(4deg)}
+  .c .goals{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px;border:2px solid #1d2b3a;background:#fff}
+  .c .g{padding:10px;font-weight:600;font-size:13px;border-right:1px solid #1d2b3a;border-bottom:1px solid #1d2b3a}
+  .c .g:nth-child(2n){border-right:0}
+  .c .g small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:10px;color:#1a9fa1}
+</style>
+</head>
+<body>
+<header class="q">
+  <h1>Which look should the Café Actimuse pitch go with?</h1>
+  <p>All three use the café's real logo, photo and copy. Only the top of the home page is shown. Tell me which one, or what to mix.</p>
+</header>
+<div class="row">
+
+  <div class="opt">
+    <div class="tag">A · Playful studio <span>— the logo's teal plus paint-palette colours, hand-lettered headings</span></div>
+    <div class="frame a">
+      <nav><img src="img/logo.png" alt=""><span class="sp"></span>Studio · Tea · Birthdays · Menu <span class="lang">EN</span></nav>
+      <div class="hero">
+        <h2>Art, science <em>&amp;</em> a really good latte.</h2>
+        <p class="lead">A family café in Pierrefonds where you can drop in, paint a mug, try a science kit and stay for coffee. No booking needed.</p>
+        <span class="btn">Drop in today</span><span class="btn o">Plan a birthday</span>
+      </div>
+      <div class="photo"><img src="img/studio.jpg" alt=""></div>
+      <div class="goals">
+        <div class="g g1">Drop-in studio<small>From $7 · up to 3 h</small></div>
+        <div class="g g2">Birthday parties<small>From $247 · 8 kids</small></div>
+        <div class="g g3">Afternoon tea<small>2nd Sunday · $40</small></div>
+        <div class="g g4">Memberships<small>From $25 / month</small></div>
+      </div>
+      <div class="open">● Open today 10h – 17h · 12320 boul. Gouin O.</div>
+    </div>
+  </div>
+
+  <div class="opt">
+    <div class="tag">B · Botanical tea room <span>— sage and cream, serif headings, echoes their printed menu</span></div>
+    <div class="frame b">
+      <nav><img src="img/logo.png" alt=""><span class="sp"></span>Studio &nbsp; Tea &nbsp; Birthdays &nbsp; Menu &nbsp; FR</nav>
+      <div class="hero">
+        <img src="img/studio.jpg" alt="">
+        <div class="card">
+          <div class="k">Café Actimuse · Pierrefonds</div>
+          <h2>Where art and science<br>meet over coffee</h2>
+          <p class="lead">Paint, create and experiment in a warm, family café — then linger over tea.</p>
+          <span class="btn">Plan your visit</span>
+        </div>
+      </div>
+      <div class="goals">
+        <div class="gl">Drop-in studio <small>from $7</small></div>
+        <div class="gl">Afternoon tea <small>$40 · 2nd Sunday</small></div>
+        <div class="gl">Birthday celebrations <small>from $247</small></div>
+        <div class="gl">Memberships <small>from $25/mo</small></div>
+      </div>
+      <div class="hours">Wed – Sun · from 10h · 514 421-2323</div>
+    </div>
+  </div>
+
+  <div class="opt">
+    <div class="tag">C · Lab notebook <span>— grid paper, mono labels, sketchy notes: leans into "art meets science"</span></div>
+    <div class="frame c">
+      <nav><img src="img/logo.png" alt=""><span class="sp"></span>studio / tea / birthdays / menu / FR</nav>
+      <div class="hero">
+        <div class="lbl">// experiment no. 01 — a café</div>
+        <h2>Mix one part art, one part science, <span class="hl">add coffee.</span></h2>
+        <p class="lead">Drop in to paint ceramics or canvas, take home a science kit, and refuel at the café. All ages, no experience needed.</p>
+        <span class="btn">→ Drop in today</span>
+      </div>
+      <div class="photo"><img src="img/studio.jpg" alt=""><span class="note">kiln firing included!</span></div>
+      <div class="goals">
+        <div class="g"><small>01</small>Drop-in studio</div>
+        <div class="g"><small>02</small>Birthday parties</div>
+        <div class="g"><small>03</small>Afternoon tea</div>
+        <div class="g"><small>04</small>Memberships</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
