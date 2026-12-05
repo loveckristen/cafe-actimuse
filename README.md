@@ -29,6 +29,13 @@ every page when the stylesheet changes. `assets/js/nav.js` runs the phone menu;
 `assets/js/hours.js` shows "Ouvert maintenant / Fermé" (Montréal time) and highlights
 today's row in the hours tables.
 
+## Hosting
+
+The pitch is on GitHub Pages: https://loveckristen.github.io/cafe-actimuse/ . Every page has
+`<meta name="robots" content="noindex, nofollow">` and `robots.txt` blocks crawlers, so
+this copy doesn't show up in search next to the café's real site. Remove both if the
+owners adopt it as their real site.
+
 ## Preview and check
 
 ```bash
