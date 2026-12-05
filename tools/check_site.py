@@ -23,7 +23,11 @@ PAGES = [
     ("notre-histoire.html", "en/our-story.html"),
     ("faq.html", "en/faq.html"),
     ("contact.html", "en/contact.html"),
+    ("reserver.html", "en/book.html"),
 ]
+
+BOOKING_TYPES = {"workshop", "tea", "birthday-spark", "birthday-wonder", "birthday-signature",
+                 "member-child", "member-adult", "member-family", "other"}
 
 # Strings that must appear in BOTH languages of a page.
 FACTS = {
@@ -33,6 +37,8 @@ FACTS = {
     "anniversaires.html": ["247 $", "297 $", "335 $", "Spark", "Wonder", "Signature", "15 %"],
     "abonnements.html": ["25 $", "55 $", "35 $", "75 $", "195 $", "10 %"],
     "menu.html": ["2,85", "3,25", "4,75", "12,95", "9,75", "5,50", "4,25"],
+    "reserver.html": ['id="booking-form"', 'name="type"', 'name="date"', 'name="seating"',
+                      'name="ages"', 'name="email"', "booking.js"],
     "contact.html": ["12320", "514 421-2323", "contact@cafeactimuse.com", "H8Z 1W2",
                      "facebook.com/CafeActimuse", "instagram.com/cafeactimuse"],
 }
@@ -104,6 +110,13 @@ def main():
                 target = os.path.normpath(os.path.join(base, c.lang_switch))
                 if target != os.path.normpath(os.path.join(ROOT, other)):
                     problems.append(f"{page}: lang-switch goes to {c.lang_switch}, expected {other}")
+            if re.search(r'href="mailto:[^"]*\?subject=', text):
+                problems.append(f"{page}: booking button still uses email (mailto ?subject=)")
+            for key in re.findall(r'(?:reserver|book)\.html\?type=([\w-]+)', text):
+                if key not in BOOKING_TYPES:
+                    problems.append(f"{page}: unknown booking type {key}")
+            if 'class="nav-book"' not in text:
+                problems.append(f"{page}: no Réserver/Book link in the nav")
             if "info@" in text:
                 problems.append(f"{page}: uses info@ (use contact@)")
             for fact in FACTS.get(fr, []):

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Réserver — Café Actimuse</title>
+<meta name="description" content="Réservez un atelier, le thé de l’après-midi, une fête d’anniversaire ou un abonnement au Café Actimuse.">
+<link rel="alternate" hreflang="fr" href="https://cafeactimuse.com/reserver.html">
+<link rel="alternate" hreflang="en" href="https://cafeactimuse.com/en/book.html">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
+</head>
+<body>
+<div class="concept-note" role="note">Concept de design — ce n’est pas le site officiel de Café Actimuse. Site officiel : <a href="https://cafeactimuse.com/">cafeactimuse.com</a></div>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="52" height="54"><span>Café Actimuse</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Navigation principale">
+      <a href="atelier-libre.html">Atelier libre</a><a href="ateliers.html">Ateliers</a><a href="the-apres-midi.html">Thé</a><a href="anniversaires.html">Anniversaires</a><a href="abonnements.html">Abonnements</a><a href="menu.html">Menu</a>
+      <div class="more"><button type="button" aria-expanded="false">Plus ▾</button><div class="more-menu"><a href="notre-histoire.html">Notre histoire</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div></div>
+      <a class="nav-book" href="reserver.html" aria-current="page">Réserver</a>
+      <a class="lang-switch" href="en/book.html" hreflang="en" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+<div class="open-bar"><div class="wrap">
+  <span><span class="open-dot" aria-hidden="true"></span><span data-open-status>Mer. – dim. dès 10 h</span></span>
+  <span>12320, boul. Gouin Ouest, Pierrefonds</span>
+  <a href="tel:+15144212323">514 421-2323</a>
+</div></div>
+<main id="main">
+<section class="page-head page-head--peach page-head--plain"><div class="wrap">
+  <div>
+    <span class="kicker">Ateliers · thé · anniversaires · abonnements</span>
+    <h1>Réserver</h1>
+    <p class="lead">Dites-nous ce qui vous intéresse et on vous répond pour confirmer. Vous préférez parler à quelqu’un ? Appelez-nous au <a href='tel:+15144212323'>514 421-2323</a>.</p>
+    <p class="note">L’atelier libre ne demande pas de réservation : passez nous voir ! <a href="atelier-libre.html">Atelier libre →</a></p>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <form id="booking-form" class="booking card" novalidate>
+    <div class="field field--wide">
+      <label for="f-type">Je souhaite réserver <span class="req" aria-hidden="true">*</span></label>
+      <select id="f-type" name="type" required><option value="" disabled>— Choisissez —</option><option value="workshop">Atelier</option><option value="tea">Thé de l’après-midi</option><option value="birthday-spark">Anniversaire — Spark (247 $)</option><option value="birthday-wonder">Anniversaire — Wonder (297 $)</option><option value="birthday-signature">Anniversaire — Signature (335 $)</option><option value="member-child">Abonnement — Enfant</option><option value="member-adult">Abonnement — Adulte</option><option value="member-family">Abonnement — Famille</option><option value="other">Autre question</option></select>
+    </div>
+    <div class="field">
+      <label for="f-date">Date souhaitée <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-date" name="date" type="date" data-required-when-shown>
+      <small class="hint">On confirme selon les disponibilités.</small>
+    </div>
+    <div class="field" hidden>
+      <label for="f-seating">Service <span class="req" aria-hidden="true">*</span></label>
+      <select id="f-seating" name="seating" data-required-when-shown>
+        <option value="">— Choisissez —</option>
+        <option>11 h</option>
+        <option>13 h 30</option>
+      </select>
+      <small class="hint">Le 2e dimanche de chaque mois.</small>
+    </div>
+    <div class="field">
+      <label for="f-people">Nombre de personnes</label>
+      <input id="f-people" name="people" type="number" min="1" max="60" inputmode="numeric">
+      <small class="hint">Pour les anniversaires : nombre d’enfants (8 inclus).</small>
+    </div>
+    <div class="field" hidden>
+      <label for="f-ages">Âge des enfants</label>
+      <input id="f-ages" name="ages" type="text" placeholder="ex. 6 à 8 ans">
+    </div>
+    <div class="field">
+      <label for="f-name">Votre nom <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="f-phone">Téléphone</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+    </div>
+    <div class="field">
+      <label for="f-email">Courriel <span class="req" aria-hidden="true">*</span></label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+    </div>
+    <div class="field field--wide">
+      <label for="f-message">Message</label>
+      <textarea id="f-message" name="message" rows="4" placeholder="Questions, allergies, idées de thème…"></textarea>
+    </div>
+    <div class="field field--wide">
+      <button class="btn" type="submit" data-label="Envoyer ma demande">Envoyer ma demande</button>
+      <p id="booking-status" class="note" role="status" aria-live="polite"></p>
+      <p class="note"><span class="req" aria-hidden="true">*</span> obligatoire</p>
+    </div>
+  </form>
+  <div id="booking-thanks" class="callout center" hidden tabindex="-1">
+    <h2>Merci, c’est reçu !</h2>
+    <p class="lead">On vous répond rapidement pour confirmer votre réservation.</p>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="48" height="50"><span>Café Actimuse</span></a>
+        <p style="margin-top:14px">Le café créatif Art &amp; Science de Pierrefonds.</p>
+        <p>12320, boul. Gouin Ouest<br>Pierrefonds (Montréal), QC H8Z 1W2<br>
+        <a href="tel:+15144212323">514 421-2323</a><br><a href="mailto:contact@cafeactimuse.com">contact@cafeactimuse.com</a></p>
+      </div>
+      <div>
+        <h3>Heures</h3>
+        <table class="hours-table"><caption class="skip">Heures d’ouverture</caption><tr data-day="3"><th scope="row">Mercredi</th><td>10 h – 17 h</td></tr><tr data-day="4"><th scope="row">Jeudi</th><td>10 h – 17 h</td></tr><tr data-day="5"><th scope="row">Vendredi</th><td>10 h – 21 h</td></tr><tr data-day="6"><th scope="row">Samedi</th><td>10 h – 21 h</td></tr><tr data-day="0"><th scope="row">Dimanche</th><td>10 h – 17 h</td></tr><tr data-day="1"><th scope="row">Lundi</th><td>Fermé</td></tr><tr data-day="2"><th scope="row">Mardi</th><td>Fermé</td></tr></table>
+      </div>
+      <div>
+        <h3>Explorer</h3>
+        <ul>
+          <li><a href="atelier-libre.html">Atelier libre</a></li><li><a href="ateliers.html">Ateliers</a></li><li><a href="the-apres-midi.html">Thé</a></li><li><a href="anniversaires.html">Anniversaires</a></li><li><a href="abonnements.html">Abonnements</a></li><li><a href="menu.html">Menu</a></li><li><a href="notre-histoire.html">Notre histoire</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li>
+        </ul>
+        <h3 style="margin-top:18px">Suivez-nous</h3>
+        <ul><li><a href="https://www.instagram.com/cafeactimuse/" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/CafeActimuse/" rel="noopener">Facebook</a></li></ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Café Actimuse Inc. Tous droits réservés.</p>
+  </div>
+</footer>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/hours.js"></script>
+<script src="assets/js/booking.js"></script>
+</body>
+</html>

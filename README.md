@@ -22,6 +22,7 @@ works from a laptop preview or any hosted subfolder.
 | Our story | `notre-histoire.html` | `en/our-story.html` |
 | FAQ | `faq.html` | `en/faq.html` |
 | Contact | `contact.html` | `en/contact.html` |
+| Booking form | `reserver.html` | `en/book.html` |
 
 The header, open-status bar and footer are repeated on every page; change all twenty
 together. Styles are in `assets/css/style.css`, linked as `style.css?v=N` — raise `N` on
@@ -36,6 +37,35 @@ The pitch is on GitHub Pages: https://loveckristen.github.io/cafe-actimuse/ . Ev
 this copy doesn't show up in search next to the café's real site. A yellow
 `.concept-note` bar at the top of every page says it's a design concept and links to
 cafeactimuse.com. Remove all three if the owners adopt it as their real site.
+
+## Booking form
+
+`reserver.html` / `en/book.html` hold one booking form; `assets/js/booking.js` runs it.
+Every "Réserver / Book" button links there, with `?type=` choosing the option:
+`workshop`, `tea`, `birthday-spark`, `birthday-wonder`, `birthday-signature`,
+`member-child`, `member-adult`, `member-family`, `other`. Seating shows only for tea (the
+date must be a second Sunday); kids' ages show only for birthdays.
+
+**Until Google Forms is connected**, submitting opens the visitor's email app with every
+answer filled in, addressed to contact@cafeactimuse.com.
+
+**To connect Google Forms** (requests then land as rows in a Google Sheet):
+
+1. In the café's Google account, create a form with these questions, **all "Short answer"**
+   except Message ("Paragraph"): Booking, Preferred date, Seating, Number of people,
+   Kids' ages, Name, Phone, Email, Message, Language. Don't make any of them required in
+   Google (the site already checks).
+2. Responses tab → Link to Sheets, and turn on email notifications for new responses.
+3. ⋮ menu → "Get pre-filled link", type a placeholder in every question, click
+   "Get link" and copy it. It looks like
+   `https://docs.google.com/forms/d/e/FORM_ID/viewform?entry.111=…&entry.222=…`.
+4. In `assets/js/booking.js`, set `formAction` to
+   `https://docs.google.com/forms/d/e/FORM_ID/formResponse` and put each `entry.NNN`
+   next to its question in `entries`.
+5. Submit a test booking on the site and check that the row appears in the Sheet.
+
+Google doesn't let the site read its reply, so the thank-you message shows whenever the
+request leaves the browser; always do step 5 after changing the IDs.
 
 ## Preview and check
 
