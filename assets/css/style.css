@@ -316,3 +316,9 @@ p { margin: 0 0 1em; }
   font-size: .85rem; font-weight: 700; padding: 6px 16px;
 }
 .concept-note a { color: var(--ink); }
+
+/* Home page map */
+.home-map__frame { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 10px 10px 0 var(--mint); }
+.home-map__frame .map { display: block; height: 420px; min-height: 0; border-radius: 0; }
+.home-map__btn { position: absolute; left: 18px; bottom: 18px; box-shadow: 0 4px 14px rgba(35, 57, 58, .25); }
+@media (max-width: 640px) { .home-map__frame .map { height: 320px; } }
