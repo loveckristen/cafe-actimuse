@@ -18,7 +18,6 @@ var BOOKING_CONFIG = {
       "entries": {
         "type": "entry.1314319814",
         "date": "entry.127511429",
-        "people": "entry.1898522223",
         "adults": "entry.1451660003",
         "kids": "entry.1106834195",
         "name": "entry.260918398",
@@ -59,7 +58,6 @@ var BOOKING_CONFIG = {
       "entries": {
         "type": "entry.2079235434",
         "date": "entry.713444601",
-        "people": "entry.548288636",
         "adults": "entry.1204315378",
         "kids": "entry.1463443085",
         "ages": "entry.1562550387",
