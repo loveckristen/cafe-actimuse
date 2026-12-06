@@ -91,7 +91,12 @@ function bookingFormFor(type) {
     picked: "Choisi : ",
     prevMonth: "Mois précédent",
     nextMonth: "Mois suivant",
-    labels: { type: "Réservation", date: "Date souhaitée", seating: "Service", people: "Nombre de personnes",
+    onePerson: "Indiquez au moins une personne.",
+    count: function (a, k) {
+      return [a ? a + (a > 1 ? " adultes" : " adulte") : "", k ? k + (k > 1 ? " enfants" : " enfant") : ""]
+        .filter(Boolean).join(", ");
+    },
+    labels: { type: "Réservation", date: "Date souhaitée", seating: "Service", adults: "Adultes", kids: "Enfants",
               ages: "Âge des enfants", name: "Nom", phone: "Téléphone", email: "Courriel", message: "Message" }
   } : {
     teaDate: "Afternoon tea is on the second Sunday of the month. Please pick a second Sunday.",
@@ -104,7 +109,12 @@ function bookingFormFor(type) {
     picked: "Selected: ",
     prevMonth: "Previous month",
     nextMonth: "Next month",
-    labels: { type: "Booking", date: "Preferred date", seating: "Seating", people: "Number of people",
+    onePerson: "Please enter at least one person.",
+    count: function (a, k) {
+      return [a ? a + (a > 1 ? " adults" : " adult") : "", k ? k + (k > 1 ? " kids" : " kid") : ""]
+        .filter(Boolean).join(", ");
+    },
+    labels: { type: "Booking", date: "Preferred date", seating: "Seating", adults: "Adults", kids: "Kids",
               ages: "Kids’ ages", name: "Name", phone: "Phone", email: "Email", message: "Message" }
   };
 
@@ -112,6 +122,13 @@ function bookingFormFor(type) {
   var date = form.elements.date;
   var seating = form.elements.seating;
   var ages = form.elements.ages;
+  var adults = form.elements.adults;
+  var kids = form.elements.kids;
+  var peopleField = document.getElementById("people-field");
+  [adults, kids].forEach(function (el) {
+    var lab = form.querySelector('label[for="' + el.id + '"]');
+    lab.setAttribute("data-label-default", lab.textContent);
+  });
   var thanks = document.getElementById("booking-thanks");
   var status = document.getElementById("booking-status");
   var submit = form.querySelector('button[type="submit"]');
@@ -242,7 +259,14 @@ function bookingFormFor(type) {
     show(ages, v.indexOf("birthday-") === 0);
     var needsDate = tea || v.indexOf("birthday-") === 0 || v === "workshop";
     show(date, needsDate || v === "");
-    show(form.elements.people, v.indexOf("member-") !== 0 && v !== "other");
+    // Adults and kids: not for memberships or questions. Birthday labels say what's included.
+    var people = v.indexOf("member-") !== 0 && v !== "other";
+    peopleField.hidden = !people;
+    adults.disabled = kids.disabled = !people;
+    [adults, kids].forEach(function (el) {
+      var lab = form.querySelector('label[for="' + el.id + '"]');
+      lab.textContent = lab.getAttribute(v.indexOf("birthday-") === 0 ? "data-label-birthday" : "data-label-default");
+    });
     // Tea: the calendar replaces the browser's date picker (and checks the date itself).
     date.hidden = tea;
     cal.hidden = !tea;
@@ -254,6 +278,16 @@ function bookingFormFor(type) {
       renderCal();
     }
     checkDate();
+    checkPeople();
+  }
+
+  function num(el) { return Math.max(0, parseInt(el.value, 10) || 0); }
+
+  // Tea, workshops and birthdays need at least one person in total.
+  function checkPeople() {
+    var v = type.value;
+    var needs = v === "tea" || v === "workshop" || v.indexOf("birthday-") === 0;
+    adults.setCustomValidity(needs && num(adults) + num(kids) < 1 ? T.onePerson : "");
   }
 
   function checkDate() {
@@ -265,11 +299,13 @@ function bookingFormFor(type) {
 
   type.addEventListener("change", sync);
   date.addEventListener("input", checkDate);
+  adults.addEventListener("input", checkPeople);
+  kids.addEventListener("input", checkPeople);
   sync();
 
   function answers() {
     var out = [];
-    ["type", "date", "seating", "people", "ages", "name", "phone", "email", "message"].forEach(function (k) {
+    ["type", "date", "seating", "adults", "kids", "ages", "name", "phone", "email", "message"].forEach(function (k) {
       var el = form.elements[k];
       if (!el || el.disabled || !el.value) return;
       var val = el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value;
@@ -281,6 +317,7 @@ function bookingFormFor(type) {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     checkDate();
+    checkPeople();
     if (type.value === "tea" && !date.value) {
       calError.textContent = T.teaPick;
       (cal.querySelector(".tea-cal-day") || cal.querySelector(".tea-cal-nav:not([disabled])")).focus();
@@ -298,6 +335,10 @@ function bookingFormFor(type) {
         var id = target.entries[kv[0]];
         if (id) body.append(id, kv[1]);
       });
+      // Forms without Adults/Kids questions yet: put both numbers in "Number of people".
+      if (!target.entries.adults && target.entries.people && !adults.disabled && (num(adults) || num(kids))) {
+        body.append(target.entries.people, T.count(num(adults), num(kids)));
+      }
       if (target.entries.lang) body.append(target.entries.lang, fr ? "FR" : "EN");
       submit.disabled = true;
       submit.textContent = T.sending;

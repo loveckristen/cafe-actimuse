@@ -345,6 +345,7 @@ p { margin: 0 0 1em; }
 .booking button[disabled] { opacity: .6; cursor: wait; }
 #booking-status:empty { display: none; }
 .booking input[hidden] { display: none; }
+.booking .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
 
 /* Afternoon-tea calendar: only 2nd Sundays can be picked */
 .tea-cal { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 12px; max-width: 340px; }

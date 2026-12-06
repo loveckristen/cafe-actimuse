@@ -38,7 +38,7 @@ FACTS = {
     "abonnements.html": ["25 $", "55 $", "35 $", "75 $", "195 $", "10 %"],
     "menu.html": ["2,85", "3,25", "4,75", "12,95", "9,75", "5,50", "4,25"],
     "reserver.html": ['id="booking-form"', 'name="type"', 'name="date"', 'name="seating"',
-                      'name="ages"', 'name="email"',
+                      'name="ages"', 'name="email"', 'name="adults"', 'name="kids"',
                       # versioned, so browsers can't keep a stale copy pointing at old forms
                       "booking.js?v="],
     "contact.html": ["12320", "514 421-2323", "contact@cafeactimuse.com", "H8Z 1W2",

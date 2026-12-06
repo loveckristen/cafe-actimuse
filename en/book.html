@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=9">
+<link rel="stylesheet" href="../assets/css/style.css?v=10">
 </head>
 <body>
 <div class="concept-note" role="note">Design concept — not the official Café Actimuse website. Official site: <a href="https://cafeactimuse.com/">cafeactimuse.com</a></div>
@@ -63,10 +63,17 @@
       </select>
       <small class="hint">Second Sunday of each month.</small>
     </div>
-    <div class="field">
-      <label for="f-people">Number of people</label>
-      <input id="f-people" name="people" type="number" min="1" max="60" inputmode="numeric">
-      <small class="hint">For birthdays: number of kids (8 included).</small>
+    <div class="field field--wide" id="people-field">
+      <div class="pair">
+        <div class="field">
+          <label for="f-adults" data-label-birthday="Adults (2 included)">Adults</label>
+          <input id="f-adults" name="adults" type="number" min="0" max="60" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="f-kids" data-label-birthday="Kids (8 included)">Kids (under 12)</label>
+          <input id="f-kids" name="kids" type="number" min="0" max="60" inputmode="numeric">
+        </div>
+      </div>
     </div>
     <div class="field" hidden>
       <label for="f-ages">Kids’ ages</label>
@@ -127,6 +134,6 @@
 </footer>
 <script src="../assets/js/nav.js"></script>
 <script src="../assets/js/hours.js"></script>
-<script src="../assets/js/booking.js?v=3"></script>
+<script src="../assets/js/booking.js?v=4"></script>
 </body>
 </html>

@@ -11,6 +11,10 @@
  *   4. Open "Execution log" and copy the block between the ===== lines into
  *      BOOKING_CONFIG.forms in assets/js/booking.js.
  *
+ * Already set up before the Adults/Kids split? Run "addAdultsKids" instead of "setup": it
+ * adds the "Adults" and "Kids" questions to the existing forms (rows already in the sheets
+ * stay) and prints the updated settings the same way.
+ *
  * Optional: put existing form IDs in REUSE to rebuild/rename those forms instead of
  * creating new ones (a form's ID is in its edit URL: /forms/d/<ID>/edit).
  */
@@ -31,18 +35,19 @@ var KEEP_QUESTIONS = { birthday: true };
 
 var FORMS = {
   workshop: { title: "Café Actimuse — Ateliers",
-    questions: ["Booking", "Preferred date", "Number of people", "Name", "Phone", "Email", "Language", "Message"] },
+    questions: ["Booking", "Preferred date", "Adults", "Kids", "Name", "Phone", "Email", "Language", "Message"] },
   tea: { title: "Café Actimuse — Thé de l’après-midi",
-    questions: ["Booking", "Preferred date", "Seating", "Number of people", "Name", "Phone", "Email", "Language", "Message"] },
+    questions: ["Booking", "Preferred date", "Seating", "Adults", "Kids", "Name", "Phone", "Email", "Language", "Message"] },
   member: { title: "Café Actimuse — Abonnements",
     questions: ["Booking", "Name", "Phone", "Email", "Language", "Message"] },
   birthday: { title: "Café Actimuse — Anniversaires & autres",
-    questions: ["Booking", "Preferred date", "Number of people", "Kids' ages", "Name", "Phone", "Email", "Language", "Message"] }
+    questions: ["Booking", "Preferred date", "Adults", "Kids", "Kids' ages", "Name", "Phone", "Email", "Language", "Message"] }
 };
 
 // Question title -> field name used by booking.js
 var FIELD = {
   "Booking": "type", "Preferred date": "date", "Seating": "seating", "Number of people": "people",
+  "Adults": "adults", "Kids": "kids",
   "Kids' ages": "ages", "Name": "name", "Phone": "phone", "Email": "email",
   "Language": "lang", "Message": "message"
 };
@@ -83,8 +88,7 @@ function setup() {
       try { form.setPublished(true); } catch (e) { /* older forms are always published */ }
     }
 
-    config[key] = { formAction: form.getPublishedUrl().replace(/\/viewform.*$/, "/formResponse"),
-                    entries: entryIds(form) };
+    config[key] = settingsFor(form);
     Logger.log(key + ": " + form.getEditUrl());
   });
 
@@ -113,4 +117,40 @@ function entryIds(form) {
     if (m && field) out[field] = "entry." + m[1];
   });
   return out;
+}
+
+// The settings booking.js needs for one form.
+function settingsFor(form) {
+  return { formAction: form.getPublishedUrl().replace(/\/viewform.*$/, "/formResponse"),
+           entries: entryIds(form) };
+}
+
+// One-off update for forms made before the Adults/Kids split: finds each form in this
+// account by its title, adds "Adults" and "Kids" after "Number of people" (if they aren't
+// there yet), and prints the full settings block for booking.js.
+function addAdultsKids() {
+  var config = {};
+  Object.keys(FORMS).forEach(function (key) {
+    var spec = FORMS[key];
+    var files = DriveApp.getFilesByName(spec.title);
+    var form = null;
+    while (files.hasNext() && !form) {
+      var f = files.next();
+      if (f.getMimeType() === MimeType.GOOGLE_FORMS && !f.isTrashed()) form = FormApp.openById(f.getId());
+    }
+    if (!form) { Logger.log("Not found: " + spec.title); return; }
+    if (spec.questions.indexOf("Adults") !== -1) {
+      var items = form.getItems();
+      var titles = items.map(function (it) { return it.getTitle(); });
+      var at = titles.indexOf("Number of people");
+      ["Adults", "Kids"].forEach(function (q, i) {
+        if (titles.indexOf(q) !== -1) return;
+        var added = form.addTextItem().setTitle(q);
+        if (at !== -1) form.moveItem(added.getIndex(), at + 1 + i);
+      });
+    }
+    config[key] = settingsFor(form);
+    Logger.log(key + ": " + form.getEditUrl());
+  });
+  Logger.log("=====\n" + JSON.stringify(config, null, 2) + "\n=====");
 }
