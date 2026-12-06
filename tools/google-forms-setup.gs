@@ -163,7 +163,7 @@ function findForm(title) {
 // Clean-up after the Adults/Kids split: removes the old "Number of people" question
 // from these forms, deletes its column from the response sheet (its old values go with
 // it), and moves the Adults and Kids columns to where it was.
-var DROP_PEOPLE_FROM = ["tea"];
+var DROP_PEOPLE_FROM = ["tea", "workshop", "birthday"];
 
 function removeNumberOfPeople() {
   DROP_PEOPLE_FROM.forEach(function (key) {
