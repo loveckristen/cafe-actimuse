@@ -217,6 +217,9 @@ p { margin: 0 0 1em; }
   border-radius: var(--radius); background: #fff; box-shadow: 10px 10px 0 var(--coral);
 }
 .reel figcaption { text-align: center; margin-top: 14px; font-weight: 800; }
+.insta-band { background: var(--mint); }
+.reels { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; margin-top: 28px; }
+.reels .reel { flex: 1 1 300px; }
 
 /* ---------- Price table ---------- */
 .price-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; border: 2px solid var(--line); }
