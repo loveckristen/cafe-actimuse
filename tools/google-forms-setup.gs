@@ -177,9 +177,17 @@ function removeNumberOfPeople() {
     function headers() { return sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]; }
     var col = headers().indexOf("Number of people");
     if (col !== -1) {
-      sheet.deleteColumn(col + 1);
-      var a = headers().indexOf("Adults");
-      if (a > col && headers()[a + 1] === "Kids") sheet.moveColumns(sheet.getRange(1, a + 1, 1, 2), col + 1);
+      // Sheets refuses to delete a column that holds form answers: clear them first.
+      // If it still refuses, hide the column instead.
+      if (sheet.getLastRow() > 1) sheet.getRange(2, col + 1, sheet.getLastRow() - 1, 1).clearContent();
+      try {
+        sheet.deleteColumn(col + 1);
+        var a = headers().indexOf("Adults");
+        if (a > col && headers()[a + 1] === "Kids") sheet.moveColumns(sheet.getRange(1, a + 1, 1, 2), col + 1);
+      } catch (e) {
+        Logger.log("Couldn't delete the column (" + e.message + "): hiding it instead.");
+        sheet.hideColumns(col + 1);
+      }
     }
     Logger.log(key + " columns: " + headers().join(" | "));
     var config = settingsFor(form);
