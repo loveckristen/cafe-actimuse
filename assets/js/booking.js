@@ -34,7 +34,6 @@ var BOOKING_CONFIG = {
         "type": "entry.923505914",
         "date": "entry.408404473",
         "seating": "entry.1914047895",
-        "people": "entry.1002860584",
         "adults": "entry.1891152200",
         "kids": "entry.805639364",
         "name": "entry.532092951",
