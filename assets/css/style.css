@@ -406,5 +406,5 @@ p { margin: 0 0 1em; }
 }
 
 /* Workshops: previous workshops as dated text cards. */
-.past-workshops { margin-top: 24px; }
+.past-workshops { margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .past-date { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; color: var(--coral-dark); margin-bottom: .4em; }
