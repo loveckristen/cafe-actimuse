@@ -87,6 +87,10 @@ function bookingFormFor(type) {
     sending: "Envoi…",
     failed: "L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au 514 421-2323.",
     mailNote: "Votre application de courriel s’est ouverte avec votre demande. Il ne reste qu’à l’envoyer !",
+    teaPick: "Choisissez un 2e dimanche.",
+    picked: "Choisi : ",
+    prevMonth: "Mois précédent",
+    nextMonth: "Mois suivant",
     labels: { type: "Réservation", date: "Date souhaitée", seating: "Service", people: "Nombre de personnes",
               ages: "Âge des enfants", name: "Nom", phone: "Téléphone", email: "Courriel", message: "Message" }
   } : {
@@ -96,6 +100,10 @@ function bookingFormFor(type) {
     sending: "Sending…",
     failed: "That didn’t go through. Please try again, or call us at 514 421-2323.",
     mailNote: "Your email app opened with your request. Just hit send!",
+    teaPick: "Please pick a second Sunday.",
+    picked: "Selected: ",
+    prevMonth: "Previous month",
+    nextMonth: "Next month",
     labels: { type: "Booking", date: "Preferred date", seating: "Seating", people: "Number of people",
               ages: "Kids’ ages", name: "Name", phone: "Phone", email: "Email", message: "Message" }
   };
@@ -129,13 +137,122 @@ function bookingFormFor(type) {
     return d.getDay() === 0 && d.getDate() >= 8 && d.getDate() <= 14;
   }
 
+  // ---- Afternoon-tea calendar: only upcoming 2nd Sundays can be picked. ----
+  // It writes YYYY-MM-DD into the regular date input, which stays the field that's sent.
+  var loc = fr ? "fr-CA" : "en-CA";
+  var MONTHS_AHEAD = 12;
+  function toIso(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function secondSunday(y, m) {
+    var d = new Date(y, m, 1, 12);
+    d.setDate(1 + (7 - d.getDay()) % 7 + 7);
+    return d;
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  var dateLabel = form.querySelector('label[for="f-date"]');
+  dateLabel.id = "f-date-label";
+  var cal = document.createElement("div");
+  cal.className = "tea-cal";
+  cal.hidden = true;
+  cal.setAttribute("role", "group");
+  cal.setAttribute("aria-labelledby", "f-date-label");
+  cal.innerHTML =
+    '<div class="tea-cal-head">' +
+      '<button type="button" class="tea-cal-nav" data-step="-1" aria-label="' + T.prevMonth + '">‹</button>' +
+      '<span class="tea-cal-month" aria-live="polite"></span>' +
+      '<button type="button" class="tea-cal-nav" data-step="1" aria-label="' + T.nextMonth + '">›</button>' +
+    '</div>' +
+    '<div class="tea-cal-grid"></div>' +
+    '<p class="tea-cal-picked"></p>' +
+    '<p class="tea-cal-error" role="alert"></p>';
+  date.insertAdjacentElement("afterend", cal);
+  var calGrid = cal.querySelector(".tea-cal-grid");
+  var calMonth = cal.querySelector(".tea-cal-month");
+  var calPicked = cal.querySelector(".tea-cal-picked");
+  var calError = cal.querySelector(".tea-cal-error");
+  var calNav = cal.querySelectorAll(".tea-cal-nav");
+  var calOffset = 0; // months after the current month
+
+  function monthAt(offset) { return new Date(now.getFullYear(), now.getMonth() + offset, 1, 12); }
+
+  function renderCal() {
+    var first = monthAt(calOffset);
+    var y = first.getFullYear(), m = first.getMonth();
+    calMonth.textContent = cap(first.toLocaleDateString(loc, { month: "long", year: "numeric" }));
+    calNav[0].disabled = calOffset <= 0;
+    calNav[1].disabled = calOffset >= MONTHS_AHEAD;
+    var teaIso = toIso(secondSunday(y, m));
+    var html = "";
+    for (var i = 0; i < 7; i++) {
+      html += '<span class="tea-cal-wd" aria-hidden="true">' +
+        new Date(2026, 0, 4 + i).toLocaleDateString(loc, { weekday: "short" }).replace(".", "") + "</span>";
+    }
+    for (var b = 0; b < first.getDay(); b++) html += '<span aria-hidden="true"></span>';
+    var days = new Date(y, m + 1, 0).getDate();
+    for (var d = 1; d <= days; d++) {
+      var dayIso = toIso(new Date(y, m, d, 12));
+      if (dayIso === teaIso && dayIso >= todayIso) {
+        var full = new Date(y, m, d, 12).toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        var on = date.value === dayIso;
+        html += '<button type="button" class="tea-cal-day" data-date="' + dayIso + '" aria-label="' + full +
+          '" aria-pressed="' + on + '">' + d + "</button>";
+      } else {
+        html += '<span class="tea-cal-off" aria-hidden="true">' + d + "</span>";
+      }
+    }
+    calGrid.innerHTML = html;
+    calPicked.textContent = date.value
+      ? T.picked + new Date(date.value + "T12:00:00").toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+      : "";
+  }
+
+  // Open on the month of the picked date, or else of the next 2nd Sunday.
+  function calHome() {
+    if (date.value) {
+      var p = new Date(date.value + "T12:00:00");
+      calOffset = (p.getFullYear() - now.getFullYear()) * 12 + p.getMonth() - now.getMonth();
+    } else {
+      calOffset = toIso(secondSunday(now.getFullYear(), now.getMonth())) >= todayIso ? 0 : 1;
+    }
+  }
+
+  cal.addEventListener("click", function (e) {
+    var nav = e.target.closest(".tea-cal-nav");
+    if (nav && !nav.disabled) {
+      calOffset = Math.max(0, Math.min(MONTHS_AHEAD, calOffset + Number(nav.getAttribute("data-step"))));
+      renderCal();
+      return;
+    }
+    var day = e.target.closest(".tea-cal-day");
+    if (day) {
+      date.value = day.getAttribute("data-date");
+      calError.textContent = "";
+      renderCal();
+      var again = cal.querySelector('.tea-cal-day[data-date="' + date.value + '"]');
+      if (again) again.focus();
+    }
+  });
+
   function sync() {
     var v = type.value;
-    show(seating, v === "tea");
+    var tea = v === "tea";
+    show(seating, tea);
     show(ages, v.indexOf("birthday-") === 0);
-    var needsDate = v === "tea" || v.indexOf("birthday-") === 0 || v === "workshop";
+    var needsDate = tea || v.indexOf("birthday-") === 0 || v === "workshop";
     show(date, needsDate || v === "");
     show(form.elements.people, v.indexOf("member-") !== 0 && v !== "other");
+    // Tea: the calendar replaces the browser's date picker (and checks the date itself).
+    date.hidden = tea;
+    cal.hidden = !tea;
+    if (tea) {
+      date.required = false;
+      if (date.value && (date.value < todayIso || !isSecondSunday(date.value))) date.value = "";
+      calError.textContent = "";
+      calHome();
+      renderCal();
+    }
     checkDate();
   }
 
@@ -164,6 +281,11 @@ function bookingFormFor(type) {
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     checkDate();
+    if (type.value === "tea" && !date.value) {
+      calError.textContent = T.teaPick;
+      (cal.querySelector(".tea-cal-day") || cal.querySelector(".tea-cal-nav:not([disabled])")).focus();
+      return;
+    }
     if (!form.reportValidity()) return;
     var list = answers();
     var typeText = type.options[type.selectedIndex].text;
