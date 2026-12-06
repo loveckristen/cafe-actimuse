@@ -132,12 +132,7 @@ function addAdultsKids() {
   var config = {};
   Object.keys(FORMS).forEach(function (key) {
     var spec = FORMS[key];
-    var files = DriveApp.getFilesByName(spec.title);
-    var form = null;
-    while (files.hasNext() && !form) {
-      var f = files.next();
-      if (f.getMimeType() === MimeType.GOOGLE_FORMS && !f.isTrashed()) form = FormApp.openById(f.getId());
-    }
+    var form = findForm(spec.title);
     if (!form) { Logger.log("Not found: " + spec.title); return; }
     if (spec.questions.indexOf("Adults") !== -1) {
       var items = form.getItems();
@@ -153,4 +148,41 @@ function addAdultsKids() {
     Logger.log(key + ": " + form.getEditUrl());
   });
   Logger.log("=====\n" + JSON.stringify(config, null, 2) + "\n=====");
+}
+
+// The form in this account with exactly this title, or null.
+function findForm(title) {
+  var files = DriveApp.getFilesByName(title);
+  while (files.hasNext()) {
+    var f = files.next();
+    if (f.getMimeType() === MimeType.GOOGLE_FORMS && !f.isTrashed()) return FormApp.openById(f.getId());
+  }
+  return null;
+}
+
+// Clean-up after the Adults/Kids split: removes the old "Number of people" question
+// from these forms, deletes its column from the response sheet (its old values go with
+// it), and moves the Adults and Kids columns to where it was.
+var DROP_PEOPLE_FROM = ["tea"];
+
+function removeNumberOfPeople() {
+  DROP_PEOPLE_FROM.forEach(function (key) {
+    var form = findForm(FORMS[key].title);
+    if (!form) { Logger.log("Not found: " + FORMS[key].title); return; }
+    form.getItems().forEach(function (it) {
+      if (it.getTitle() === "Number of people") form.deleteItem(it);
+    });
+    var ss = SpreadsheetApp.openById(form.getDestinationId());
+    var sheet = ss.getSheets().filter(function (sh) { return !!sh.getFormUrl(); })[0];
+    function headers() { return sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]; }
+    var col = headers().indexOf("Number of people");
+    if (col !== -1) {
+      sheet.deleteColumn(col + 1);
+      var a = headers().indexOf("Adults");
+      if (a > col && headers()[a + 1] === "Kids") sheet.moveColumns(sheet.getRange(1, a + 1, 1, 2), col + 1);
+    }
+    Logger.log(key + " columns: " + headers().join(" | "));
+    var config = settingsFor(form);
+    Logger.log(key + " settings:\n" + JSON.stringify(config, null, 2));
+  });
 }
