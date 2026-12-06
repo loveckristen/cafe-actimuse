@@ -378,7 +378,7 @@ p { margin: 0 0 1em; }
 /* Instagram embeds cropped to just the photo or video (menu page).
    Instagram's frame has a 54px header above the media (3:4 for photos);
    the profile view has a ~114px + 4.3%-of-width header above a 3x2 grid (3:2). */
-.ig-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; align-items: center; margin-top: 28px; }
+.ig-grid { display: grid; grid-template-columns: 3fr 3fr 4fr 4fr; gap: 18px; align-items: center; }
 .ig { position: relative; overflow: hidden; border-radius: 18px; background: #fff; border: 2px solid var(--line); }
 .ig iframe { position: absolute; left: 0; top: -54px; width: 100%; height: calc(100% + 400px); border: 0; }
 /* Videos are 9:16 letterboxed inside a 4:5 box: make the frame ~1.44x wider and centre it
